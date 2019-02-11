@@ -81,7 +81,7 @@ but it will gladly adopt more members after a substantial contribution
 
 # Release process
 
- [see](https://github.com/LuccaSA/lucca-front/wiki/Release-process---minor)
+ see release process for [minor releases](https://github.com/LuccaSA/lucca-front/wiki/Release-process---minor)
 
 # Other resources
 - all released are available [here](https://github.com/LuccaSA/lucca-front/releases)
