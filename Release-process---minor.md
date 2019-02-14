@@ -2,9 +2,15 @@
 
 This is a quick summary of the steps we go through to validate a minor before publishing
 
+# 1. Dependencies update
+
+First we try bumping all our dependencies and peer dependencies to the latest minor\* available and run npm audit afterwards, to make sure our dependencies/peer dependencies include security risks.
+
+> \* we don't bump any major version of dependencies between minor releases, so you dont have to. we'll try to bundle major update of dependencies to major releases. thats why the next major is scheduled for may/june (after angular 8)
+
 # 1. Local validation
 
-First we use the differnet sandboxes we use to develop new features. the sandboxes are available [here](https://latest-lucca-front-luccasa.surge.sh/). If no braking changes or bugs are found we go to
+First we use the differnet sandboxes we use to develop new features. the sandboxes are available [here](https://latest-lucca-front-luccasa.surge.sh/). If no breaking changes or bugs are found we go to
 
 # 2. Publish release candidate
 
