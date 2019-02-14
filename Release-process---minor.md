@@ -2,7 +2,7 @@
 
 This is a quick summary of the steps we go through to validate a minor before publishing
 
-# 1. Dependencies update
+# 1. Update dependencies
 
 First we try bumping all our dependencies and peer dependencies to the latest minor\* available and run npm audit afterwards, to make sure our dependencies/peer dependencies include security risks.
 
