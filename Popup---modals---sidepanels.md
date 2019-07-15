@@ -49,7 +49,6 @@ call.subscribe(result => ...);
 ```
 
 except instead of waiting for a http.get, here you are waiting for the end user to do stuff in the modal.
-```
 
 > If you look at how Dialogs are handled in [angular material](https://material.angular.io/components/dialog/overview), the data you can transmit to the dialog is a member of the config, here it is a main argument of the method, allowing you to open modals with the same config but not the same data.
 
