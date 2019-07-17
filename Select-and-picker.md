@@ -38,7 +38,70 @@ for now only 2 kinds of picker exist in LF
 > - [picker](https://github.com/LuccaSA/lucca-front/blob/master/packages/ng/libraries/core/src/lib/input/picker/input-picker.model.ts)
 > as you can see a picker panel extends a popover panel - see guide on popovers for more info on how the popovers work
 
-# Select and displayer - WIP
+# Select, picker and displayer
+
+So, the component `lu-select` is an input with picker. it must handle the 2-way data binding and recognize and pilot its picker.
+
+## Picker
+
+if you look at the [code](https://github.com/LuccaSA/lucca-front/blob/master/packages/ng/libraries/core/src/lib/select/input/select-input.component.ts#L78) you'll see that it gets its picker as a `ContentChild`. it will detect any `ALuPickerPanel` in its content child, so this code works
+
+```html
+<lu-select>
+  <lu-option-picker>...</lu-option-picker>
+</lu-select>
+```
+
+or if you create any component and provide it as a `ALuPickerPanel`, then the select will recognize it
+
+```ts
+@Component({
+  selector: 'my-picker',
+  providers: [{provide: ALuPickerPanel, useExisting: forwardRef(() => MyPickerComponent), },],
+  /* ... */
+}) export class MyPickerComponent implements ILuPickerPanel { /* ... */ }
+```
+
+```html
+<lu-select>
+  <my-picker>...</my-picker>
+</lu-select>
+```
+
+## Displayer
+
+the other responsability is the 2-way data binding, and in particular the model -> view way. The way the select was developped, it is too generic to make assumptions on the form of its value, it can be a `number`, `bool`, `string`, or more complex objects like `user` or `department`.
+
+as a result it doesn't know how to display its value, that's where the displayer comes in
+
+a displayer is [this interface](https://github.com/LuccaSA/lucca-front/blob/master/packages/ng/libraries/core/src/lib/input/displayer/input-displayer.model.ts), you give it a value, it returns a `ViewRef` 
+
+if you look at the [code agian](https://github.com/LuccaSA/lucca-front/blob/master/packages/ng/libraries/core/src/lib/select/input/select-input.component.ts#L83)
+you'll se that the select recognize its displayer the same way it does its picker.
+
+so this code, works and displays the number
+
+```html
+<lu-select [ngModel]="myNumber">
+  <span *luDisplayer="let value">{{value}}</span>
+</lu-select>
+```
+
+this code displays it times 2
+
+```html
+<lu-select [ngModel]="myNumber">
+  <span *luDisplayer="let value">{{value * 2}}</span>
+</lu-select>
+```
+
+and this code displays a user's last name
+
+```html
+<lu-select [ngModel]="myUser">
+  <span *luDisplayer="let value">{{value.lastName}}</span>
+</lu-select>
+```
 
 # Option picker - WIP
 
