@@ -103,7 +103,41 @@ and this code displays a user's last name
 </lu-select>
 ```
 
-# Option picker - WIP
+# Option picker
+
+## Basic
+
+at its core an the directive `lu-option-picker` is a component that
+
+- has a list of options
+- listens to its options emitting a `onSelect` event
+- notifies the option that is currently selected
+- allow navigating with `^` and `v` arrow keys and selecting with `enter`
+
+as for the select, it has little opinion on the form its options take, it'll just recognize them through a `ContentChildren` query - [code](https://github.com/LuccaSA/lucca-front/blob/master/packages/ng/libraries/core/src/lib/option/picker/option-picker.component.ts#L38)
+
+so any component provided a `ALuOptionItem` implementing `ILuOptionItem` [interface](https://github.com/LuccaSA/lucca-front/blob/master/packages/ng/libraries/core/src/lib/option/item/option-item.model.ts#L4) works, so 
+
+```html
+<!-- this works -->
+<lu-option-picker>
+  <lu-option value="1">1</lu-option>
+  <lu-option value="2">2</lu-option>
+  <lu-option value="3">3</lu-option>
+</lu-option-picker>
+<!-- this works too -->
+<lu-option-picker>
+  <lu-option *ngFor="let value of values" [value]="value">{{value}}</lu-option>
+</lu-option-picker>
+<!-- this works also-->
+<lu-option-picker>
+  <my-option></my-option>
+</lu-option-picker>
+```
+
+## Advanced
+
+
 
 # Tree picker - WIP
 
