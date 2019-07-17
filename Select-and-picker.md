@@ -137,8 +137,57 @@ so any component provided a `ALuOptionItem` implementing `ILuOptionItem` [interf
 
 ## Advanced
 
+the `lu-option-picler-advanced` directives goes a bit further, it recognizes what we call _option-operators_ that will generate the list of options. it's made to tackle issues like
 
+- the list of options is built dynamically via an api call
+- paging a options list too large
+- filtering a list of options
 
-# Tree picker - WIP
+the way it works is the picker recognizes a list of `ALuoptionOperators` through, you guessed it, `ContentChildren` query. then it chains these operators, and then the operators do their thing. [for example](http://prisme.lucca.io/components/form/select?example=-avanc-op-rateurs-du-picker) the picker sees these operators
 
-# All in one select components - WIP
+- a feeder that provides a list of options
+- a searcher that allows filtering on said list
+- a pager to avoid breaking the DOM
+- a template to display each option
+
+and it chains them so the list will be filtered, then paged, then displayed.
+
+the lucca-front library provides a number of `option-operators` that you can use or you can make yours
+
+- option feeder, searcher and pager
+- api feeder, pager and searcher that handles pagination and filtering server side via parameters in the api call
+- user searcher that is specific for handling users
+
+# Tree option picker
+
+a `lu-tree-option-picker` is basically the same as an option picker but it has a list of `ALuTreeOptionItem` instead of `ALuOptionItem`.
+
+all its basic functionnality are the same but when selecting a parent in the tree, it also selects all its children and its children's children and so on
+
+like the option picker, there's a `lu-tree-option-picker` and a `lu-tree-option-picker-advanced`
+
+# All in one select components
+
+if you dont want to fumble with the differents picker and operators and displayers and what not, there are some all in one components that do all of this for you. they are fairly generic so sometimes, it wont do exactly what you want, in that case you'll have to fumble with the pickers and the displayers and the operators
+
+## Api-select
+
+[example](http://prisme.lucca.io/components/form/api-select)
+
+its a select that pings an api to fetch a list of options. it automatically handles search-ability and pagination server side 
+
+## User-select
+
+[example](http://prisme.lucca.io/components/user/select)
+
+same but for users. in the future it'll also certainly handle 
+- #400 former and future employees
+- #413 homonyms
+
+## Department-select
+
+[example](http://prisme.lucca.io/components/form/department-select)
+
+allows selection of a department or departments in the form of a tree
+
+# N.B. Select multiple
