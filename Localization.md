@@ -55,7 +55,7 @@ the problem with this approach is that the `initialize` step of your application
 
 ## Lazy loading + guard
 
-this solution, i am not a fan of, it consist of
+this solution, which i am not a fan of, consists of
 
 1. having a robust lazyloading, each root route should load a module
 2. add a language guard at the root, that calls the api to know whats the current language is and sets it
