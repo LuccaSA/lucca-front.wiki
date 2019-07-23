@@ -1,6 +1,6 @@
 # tl;dr
 
-Overview of the notions used in services `LuModal`, `LuPopup` and `Lusidepanel`, so you can have a better understanding of how it was coded and how it is meant to be used
+Overview of the notions used in services `LuModal`, `LuPopup` and `LuSidepanel`, so you can have a better understanding of how it was coded and how it is meant to be used
 
 ```ts
 @Component(/* ... */)
