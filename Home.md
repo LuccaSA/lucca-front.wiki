@@ -14,7 +14,7 @@ To explain how we do stuff, how our roadmap is structured, what feature we choos
 The fundamentals of the framework, that explain a lot of the design and implementation decisions
 
 - popup/modal/sidepanel - https://github.com/LuccaSA/lucca-front/wiki/Popup---modals---sidepanels
-- select and input with picker (WIP)
+- select and input with picker - https://github.com/LuccaSA/lucca-front/wiki/Select-and-picker
 - theming
 - localization
 
