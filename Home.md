@@ -16,5 +16,5 @@ The fundamentals of the framework, that explain a lot of the design and implemen
 - popup/modal/sidepanel - https://github.com/LuccaSA/lucca-front/wiki/Popup---modals---sidepanels
 - select and input with picker - https://github.com/LuccaSA/lucca-front/wiki/Select-and-picker
 - theming
-- localization
+- localization - https://github.com/LuccaSA/lucca-front/wiki/Localization
 
