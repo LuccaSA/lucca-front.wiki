@@ -5,7 +5,7 @@ Overview of the notions used in services `LuModal`, `LuPopup` and `LuSidepanel`,
 ```ts
 @Component(/* ... */)
 export class MyComponent {
-  constructor(proivate _modal: LuModal) {}
+  constructor(private _modal: LuModal) {}
   openModal(data) {
     this._modal.open(MyModal, data, config).onClose
     .subscribe(result => /* ... */);
